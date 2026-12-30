@@ -1,0 +1,535 @@
+{
+  "title": "雨夜第七号",
+  "start": "opening",
+  "subtitle": "NOCTURNE 07 — An Interactive Neo-Noir Film Built with Cutscene",
+  "resolution": "1280x720",
+  "fps": 24,
+  "vars": {
+    "trust": 0,
+    "has_key": false,
+    "exposure": 0
+  },
+  "scenes": {
+    "opening": {
+      "id": "opening",
+      "title": "午夜来电",
+      "line": 13,
+      "video": "media/dfce4d026ceaa3d22ba9000f6000c9642485455a2aa0e572467c0839815b9448.mp4",
+      "caption": "午夜一点，暴雨冲刷旧城区。失踪三年的林晚打来了求救电话。",
+      "prompt": "无人机还有十秒抵达天台，你的决定？",
+      "prompt_at": -5.2,
+      "countdown": 5.0,
+      "default": "bookshop",
+      "next": "",
+      "ending": false,
+      "ending_title": "",
+      "on_enter": [],
+      "choices": [
+        {
+          "text": "接应林晚，潜入旧书店暗室",
+          "target": "bookshop",
+          "line": 20,
+          "when": null,
+          "mutations": [
+            {
+              "name": "trust",
+              "op": "+=",
+              "expr": [
+                "lit",
+                1.0
+              ]
+            }
+          ],
+          "default": true
+        },
+        {
+          "text": "冲出天台拦截无人机引开追兵",
+          "target": "alley_ambush",
+          "line": 21,
+          "when": null,
+          "mutations": [
+            {
+              "name": "exposure",
+              "op": "+=",
+              "expr": [
+                "lit",
+                1.0
+              ]
+            },
+            {
+              "name": "has_key",
+              "op": "=",
+              "expr": [
+                "lit",
+                true
+              ]
+            }
+          ],
+          "default": false
+        },
+        {
+          "text": "匿名上报坐标，换取平安脱身",
+          "target": "ending_informant",
+          "line": 22,
+          "when": null,
+          "mutations": [],
+          "default": false
+        }
+      ],
+      "lines": {
+        "video": 14,
+        "prompt": 16,
+        "prompt_at": 17,
+        "countdown": 18,
+        "default": 19
+      },
+      "thumbnail": "media/dfce4d026ceaa3d22ba9000f6000c9642485455a2aa0e572467c0839815b9448.jpg",
+      "duration": 21.416667
+    },
+    "bookshop": {
+      "id": "bookshop",
+      "title": "旧书店暗室",
+      "line": 24,
+      "video": "media/006227b6ce00d334d7f3e3ea8a4e92127eb93b46857718b1fa29ee7e3e805abe.mp4",
+      "caption": "暖黄台灯下，林晚交出了被抹除的全城记忆备份，门外脚步声骤停。",
+      "prompt": "脚步声就停在门外，怎么办？",
+      "prompt_at": -5.0,
+      "countdown": 5.0,
+      "default": "subway_tunnel",
+      "next": "",
+      "ending": false,
+      "ending_title": "",
+      "on_enter": [],
+      "choices": [
+        {
+          "text": "信任她，收下密钥走密道撤离",
+          "target": "subway_tunnel",
+          "line": 31,
+          "when": null,
+          "mutations": [
+            {
+              "name": "has_key",
+              "op": "=",
+              "expr": [
+                "lit",
+                true
+              ]
+            },
+            {
+              "name": "trust",
+              "op": "+=",
+              "expr": [
+                "lit",
+                1.0
+              ]
+            }
+          ],
+          "default": true
+        },
+        {
+          "text": "扣下密钥，逼问她隐瞒的真相",
+          "target": "interrogation",
+          "line": 32,
+          "when": null,
+          "mutations": [
+            {
+              "name": "exposure",
+              "op": "+=",
+              "expr": [
+                "lit",
+                1.0
+              ]
+            }
+          ],
+          "default": false
+        }
+      ],
+      "lines": {
+        "video": 25,
+        "prompt": 27,
+        "prompt_at": 28,
+        "countdown": 29,
+        "default": 30
+      },
+      "thumbnail": "media/006227b6ce00d334d7f3e3ea8a4e92127eb93b46857718b1fa29ee7e3e805abe.jpg",
+      "duration": 17.416667
+    },
+    "alley_ambush": {
+      "id": "alley_ambush",
+      "title": "霓虹暗巷",
+      "line": 34,
+      "video": "media/98f8969f19a189435e9642d4c161a377fb492367647e35aaf69d5b537ecbfae5.mp4",
+      "caption": "你用电磁脉冲打穿了侦察机，从冒烟的残骸里夺下了最高权限密钥。",
+      "prompt": "",
+      "prompt_at": -3.5,
+      "countdown": null,
+      "default": "",
+      "next": "subway_tunnel",
+      "ending": false,
+      "ending_title": "",
+      "on_enter": [
+        {
+          "name": "exposure",
+          "op": "+=",
+          "expr": [
+            "lit",
+            1.0
+          ]
+        }
+      ],
+      "choices": [],
+      "lines": {
+        "video": 35,
+        "on_enter": 37,
+        "next": 38
+      },
+      "thumbnail": "media/98f8969f19a189435e9642d4c161a377fb492367647e35aaf69d5b537ecbfae5.jpg",
+      "duration": 10.083333
+    },
+    "interrogation": {
+      "id": "interrogation",
+      "title": "雨幕对峙",
+      "line": 40,
+      "video": "media/c3719b88f74e4c2d3b35953708ed2330b992498599f5da073104ffd24045bce4.mp4",
+      "caption": "高架桥下暴雨如注。林晚说出了最残酷的真相：当年抹除你记忆的，正是你自己。",
+      "prompt": "警笛已经合围，你选择？",
+      "prompt_at": -5.0,
+      "countdown": 5.0,
+      "default": "vault_gate",
+      "next": "",
+      "ending": false,
+      "ending_title": "",
+      "on_enter": [],
+      "choices": [
+        {
+          "text": "替她断后，把生路留给她",
+          "target": "vault_gate",
+          "line": 47,
+          "when": null,
+          "mutations": [
+            {
+              "name": "trust",
+              "op": "+=",
+              "expr": [
+                "lit",
+                2.0
+              ]
+            },
+            {
+              "name": "has_key",
+              "op": "=",
+              "expr": [
+                "lit",
+                true
+              ]
+            }
+          ],
+          "default": true
+        },
+        {
+          "text": "夺过密钥，独自闯入记忆中枢",
+          "target": "vault_gate",
+          "line": 48,
+          "when": null,
+          "mutations": [
+            {
+              "name": "trust",
+              "op": "-=",
+              "expr": [
+                "lit",
+                2.0
+              ]
+            },
+            {
+              "name": "has_key",
+              "op": "=",
+              "expr": [
+                "lit",
+                true
+              ]
+            },
+            {
+              "name": "exposure",
+              "op": "+=",
+              "expr": [
+                "lit",
+                1.0
+              ]
+            }
+          ],
+          "default": false
+        }
+      ],
+      "lines": {
+        "video": 41,
+        "prompt": 43,
+        "prompt_at": 44,
+        "countdown": 45,
+        "default": 46
+      },
+      "thumbnail": "media/c3719b88f74e4c2d3b35953708ed2330b992498599f5da073104ffd24045bce4.jpg",
+      "duration": 15.666667
+    },
+    "subway_tunnel": {
+      "id": "subway_tunnel",
+      "title": "废弃地铁站",
+      "line": 50,
+      "video": "media/7c213c34d2b4b9c595a7f341f936da0cdb91a239ece616bec67edb76f27c2a08.mp4",
+      "caption": "积水的地下站台尽头，红色激光安检闸锁死了通往中枢的隧道。",
+      "prompt": "红色扫描闸挡住了去路",
+      "prompt_at": -5.0,
+      "countdown": 5.0,
+      "default": "vault_gate",
+      "next": "",
+      "ending": false,
+      "ending_title": "",
+      "on_enter": [],
+      "choices": [
+        {
+          "text": "启用林晚的旧通道暗号悄然绕过",
+          "target": "vault_gate",
+          "line": 57,
+          "when": [
+            ">=",
+            [
+              "var",
+              "trust"
+            ],
+            [
+              "lit",
+              1.0
+            ]
+          ],
+          "mutations": [
+            {
+              "name": "trust",
+              "op": "+=",
+              "expr": [
+                "lit",
+                1.0
+              ]
+            }
+          ],
+          "default": true
+        },
+        {
+          "text": "强行超载安检闸破门突入",
+          "target": "vault_gate",
+          "line": 58,
+          "when": null,
+          "mutations": [
+            {
+              "name": "exposure",
+              "op": "+=",
+              "expr": [
+                "lit",
+                2.0
+              ]
+            }
+          ],
+          "default": false
+        }
+      ],
+      "lines": {
+        "video": 51,
+        "prompt": 53,
+        "prompt_at": 54,
+        "countdown": 55,
+        "default": 56
+      },
+      "thumbnail": "media/7c213c34d2b4b9c595a7f341f936da0cdb91a239ece616bec67edb76f27c2a08.jpg",
+      "duration": 12.291667
+    },
+    "vault_gate": {
+      "id": "vault_gate",
+      "title": "第七号记忆中枢",
+      "line": 60,
+      "video": "media/a1bdfd69c48ad8e308845643d51e8f5d16c90533594c156fabaab67a84cc79c8.mp4",
+      "caption": "地下大殿里千万道记忆光流悬在半空。这是天亮前最后一次写入机会。",
+      "prompt": "手已悬在第七号写入槽上，最终抉择？",
+      "prompt_at": -6.0,
+      "countdown": 6.0,
+      "default": "ending_exile",
+      "next": "",
+      "ending": false,
+      "ending_title": "",
+      "on_enter": [],
+      "choices": [
+        {
+          "text": "【隐藏】广播全城记忆，彻底抹除追踪",
+          "target": "ending_dawn",
+          "line": 67,
+          "when": [
+            "and",
+            [
+              "and",
+              [
+                "==",
+                [
+                  "var",
+                  "has_key"
+                ],
+                [
+                  "lit",
+                  true
+                ]
+              ],
+              [
+                ">=",
+                [
+                  "var",
+                  "trust"
+                ],
+                [
+                  "lit",
+                  2.0
+                ]
+              ]
+            ],
+            [
+              "<=",
+              [
+                "var",
+                "exposure"
+              ],
+              [
+                "lit",
+                1.0
+              ]
+            ]
+          ],
+          "mutations": [],
+          "default": false
+        },
+        {
+          "text": "超载主服务器，与系统同归于尽",
+          "target": "ending_martyr",
+          "line": 68,
+          "when": [
+            "==",
+            [
+              "var",
+              "has_key"
+            ],
+            [
+              "lit",
+              true
+            ]
+          ],
+          "mutations": [],
+          "default": false
+        },
+        {
+          "text": "销毁密钥，趁雨夜消失在雾里",
+          "target": "ending_exile",
+          "line": 69,
+          "when": null,
+          "mutations": [],
+          "default": true
+        }
+      ],
+      "lines": {
+        "video": 61,
+        "prompt": 63,
+        "prompt_at": 64,
+        "countdown": 65,
+        "default": 66
+      },
+      "thumbnail": "media/a1bdfd69c48ad8e308845643d51e8f5d16c90533594c156fabaab67a84cc79c8.jpg",
+      "duration": 14.541667
+    },
+    "ending_dawn": {
+      "id": "ending_dawn",
+      "title": "破晓协议",
+      "line": 71,
+      "video": "media/7874c2798d052d85817171297cd0ca8d5747b867df0dfa7fc391d9a360a149da.mp4",
+      "caption": "天亮了。金色晨光穿透雨云，整座城市终于记起了被删去的真相。",
+      "prompt": "",
+      "prompt_at": -3.5,
+      "countdown": null,
+      "default": "",
+      "next": "",
+      "ending": true,
+      "ending_title": "真结局 · 破晓协议",
+      "on_enter": [],
+      "choices": [],
+      "lines": {
+        "video": 72,
+        "ending": 74,
+        "ending_title": 75
+      },
+      "thumbnail": "media/7874c2798d052d85817171297cd0ca8d5747b867df0dfa7fc391d9a360a149da.jpg",
+      "duration": 9.375
+    },
+    "ending_martyr": {
+      "id": "ending_martyr",
+      "title": "霓虹余烬",
+      "line": 77,
+      "video": "media/43afc67fd6e0e6c2e0e57b7309c2e0e22041645b4b29e478a66c23e8209f4ee0.mp4",
+      "caption": "记忆中枢化作漫天光雨冲破夜空。真相传遍了街头，而你留在了黎明之前。",
+      "prompt": "",
+      "prompt_at": -3.5,
+      "countdown": null,
+      "default": "",
+      "next": "",
+      "ending": true,
+      "ending_title": "烈火结局 · 霓虹余烬",
+      "on_enter": [],
+      "choices": [],
+      "lines": {
+        "video": 78,
+        "ending": 80,
+        "ending_title": 81
+      },
+      "thumbnail": "media/43afc67fd6e0e6c2e0e57b7309c2e0e22041645b4b29e478a66c23e8209f4ee0.jpg",
+      "duration": 10.541667
+    },
+    "ending_exile": {
+      "id": "ending_exile",
+      "title": "雾中行者",
+      "line": 83,
+      "video": "media/51d1f0193d06689ee564b1bb5d0c6c8cefbb4f99a9a96fab47466c6c8d77734d.mp4",
+      "caption": "午夜轮渡驶入浓雾。有些真相，也许本来就该沉入海底。",
+      "prompt": "",
+      "prompt_at": -3.5,
+      "countdown": null,
+      "default": "",
+      "next": "",
+      "ending": true,
+      "ending_title": "宿命结局 · 雾中行者",
+      "on_enter": [],
+      "choices": [],
+      "lines": {
+        "video": 84,
+        "ending": 86,
+        "ending_title": 87
+      },
+      "thumbnail": "media/51d1f0193d06689ee564b1bb5d0c6c8cefbb4f99a9a96fab47466c6c8d77734d.jpg",
+      "duration": 9.833333
+    },
+    "ending_informant": {
+      "id": "ending_informant",
+      "title": "暗线告密者",
+      "line": 89,
+      "video": "media/ab1d5f4b1965f1db98aad82d74ca8373e0ae95362ba72092e3e8ae778061d60c.mp4",
+      "caption": "账户多了一串冰冷数字，那个旧号码再也没有响过。今晚的雨，真安静。",
+      "prompt": "",
+      "prompt_at": -3.5,
+      "countdown": null,
+      "default": "",
+      "next": "",
+      "ending": true,
+      "ending_title": "暗黑结局 · 暗线告密者",
+      "on_enter": [],
+      "choices": [],
+      "lines": {
+        "video": 90,
+        "ending": 92,
+        "ending_title": 93
+      },
+      "thumbnail": "media/ab1d5f4b1965f1db98aad82d74ca8373e0ae95362ba72092e3e8ae778061d60c.jpg",
+      "duration": 10.75
+    }
+  },
+  "revision": "e2162c21b53c11e604cb90599eeb27cd3b3fc17034d9ee114c2a31eb6931bae7"
+}

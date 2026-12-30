@@ -1,0 +1,13 @@
+__pycache__/
+*.egg-info/
+.venv/
+build/
+dist/
+demo_game/
+demo_dist/
+.cutscene-cache/
+*.pyc
+examples/*/clips/
+examples/*/audio_tts/
+examples/*/stills_map.json
+examples/*/clip_durations.json

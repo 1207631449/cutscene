@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cutscene</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script defer src="player.js"></script>
+</head>
+<body>
+<main id="stage">
+<video id="slotA" playsinline preload="auto"></video>
+<video id="slotB" playsinline preload="auto"></video>
+<header><strong>◩ CUTSCENE</strong><span id="chapter"></span><button id="sound">静音</button><button id="atlas">故事线地图</button></header>
+<section id="home" class="panel">
+<small>INTERACTIVE FILM　 /　 01</small>
+<h1 id="title"></h1><p id="subtitle"></p>
+<button class="primary" id="start" disabled>▶　开始体验</button>
+<button id="resume" hidden>继续上次进度</button>
+</section>
+<section id="decision" hidden><h2 id="prompt"></h2><div id="options"></div><progress id="timer" max="1"></progress></section>
+<section id="finish" class="panel" hidden>
+<small id="collection"></small><h1 id="badge"></h1>
+<p id="summary"></p>
+<button class="primary" id="rewrite">打开故事线地图改写命运</button>
+<button id="restart">重新开始</button>
+</section>
+<aside id="toast" role="status" hidden></aside>
+<dialog id="map"><nav><strong>故事线地图</strong><span>选择已解锁场景，回到进入前的状态</span><button id="close">关闭 ×</button></nav><div id="scroll"><div id="tree"></div></div></dialog>
+</main>
+</body></html>
