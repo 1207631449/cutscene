@@ -11,3 +11,4 @@ examples/*/clips/
 examples/*/audio_tts/
 examples/*/stills_map.json
 examples/*/clip_durations.json
+promo/

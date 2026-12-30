@@ -8,6 +8,7 @@ header,nav{display:flex;align-items:center;gap:1em}
 header{position:absolute;inset:0 0 auto;padding:1% 4%;background:linear-gradient(#050919d9,transparent);z-index:5;font-size:clamp(11px,1.15vw,18px)}
 strong,small{letter-spacing:.14em;color:var(--ice);font-weight:700}
 #chapter,nav span{margin-right:auto;color:#b7c6db}
+#speed{padding:.32em .72em;border:1px solid var(--ice);border-radius:4px;color:var(--ice);background:#08202ce0;font-weight:700;letter-spacing:.08em}
 button{font:inherit;cursor:pointer;padding:.72em 1.25em;border:1px solid #a1bbc854;background:#0a1327df;color:inherit;border-radius:4px;transition:background .15s,border-color .15s}
 button:hover:enabled,button:focus-visible{border-color:var(--ice);background:#173440;outline:none}
 button:disabled{cursor:default;color:#95a2b8}

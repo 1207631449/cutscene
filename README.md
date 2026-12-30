@@ -8,7 +8,7 @@
 
 **[体验《雨夜第七号 / NOCTURNE 07》（10 场景 · 4 结局 · 双人中文配音 · 原声氛围配乐）→](https://1207631449.github.io/cutscene/)**
 
-*Shortcuts / 快捷键：`1–9` 选择分支 · `M` 打开故事线回溯地图 · `Esc` 关闭地图*
+*Shortcuts / 快捷键：按住 `Ctrl` 3× 快进剧情 · `1–9` 选择分支 · `M` 打开故事线回溯地图 · `Esc` 关闭地图*
 
 | 开场海报 / Title Screen | 限时抉择 / Timed Decision |
 | :---: | :---: |

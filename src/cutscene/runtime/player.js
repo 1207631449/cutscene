@@ -102,11 +102,19 @@ function run(story) {
       state.unlockedNodes = Object.assign(Object.create(null), saved.unlockedNodes);
     }
   } catch {}
-  const debug = window.__cutsceneDebug = {state, switches:[]};
+  const debug = window.__cutsceneDebug = {state, switches:[], fastForward:false, playbackRate:1};
   const slots = [$("slotA"), $("slotB")];
-  let active = 1, scene, busy = false, muted = false, toastId;
+  let active = 1, scene, busy = false, muted = false, toastId, ctrlHeld = false;
   let visible = [], remaining = null, lastTick = 0, finished = false;
   const map = $("map");
+  function setFast(on) {
+    const canFast = Boolean(on && scene && !finished && !map.open && $("decision").hidden && $("home").hidden);
+    const rate = canFast ? 3 : 1;
+    slots[active].playbackRate = rate;
+    $("speed").hidden = !canFast;
+    debug.fastForward = canFast;
+    debug.playbackRate = rate;
+  }
   document.title = $("title").textContent = story.title;
   $("subtitle").textContent = story.subtitle;
   $("resume").hidden = !state.current;
@@ -172,6 +180,7 @@ function run(story) {
       enter(state, scenes[id], rewind, changes);
       scene = scenes[id];
       active = 1-active;
+      old.playbackRate = 1;
       v.style.zIndex = 1;
       v.style.opacity = 1;
       old.style.zIndex = 0;
@@ -183,6 +192,7 @@ function run(story) {
       finished = false;
       visible = [];
       remaining = null;
+      setFast(ctrlHeld);
       const diff = Object.keys(state.vars).filter(k => prev[k] !== state.vars[k]);
       if (diff.length) toast(diff.map(k => k+" → "+state.vars[k]).join("　"));
       try { localStorage.setItem(key, JSON.stringify(state)); } catch { toast("无法保存到本机"); }
@@ -196,6 +206,7 @@ function run(story) {
     if (!busy && !map.open && visible.includes(c)) jump(c.target, false, c.mutations);
   }
   function showChoices(now) {
+    setFast(false);
     visible = scene.choices.filter(c => !c.when || evaluate(c.when, state.vars));
     $("prompt").textContent = visible.length ? scene.prompt : "没有可用选项，请打开故事线地图回溯";
     $("options").replaceChildren();
@@ -233,6 +244,7 @@ function run(story) {
     } else if (v.ended && scene.next) jump(scene.next);
     else if (v.ended && scene.ending) {
       finished = true;
+      setFast(false);
       const ends = Object.values(scenes).filter(s => s.ending);
       $("collection").textContent = "结局收集　"+ends.filter(s => state.unlockedNodes[s.id]).length+" / "+ends.length;
       $("badge").textContent = scene.ending_title || scene.title;
@@ -245,6 +257,8 @@ function run(story) {
   let resumeVideo = false;
   function openMap() {
     if (busy) return;
+    ctrlHeld = false;
+    setFast(false);
     resumeVideo = !slots[active].paused;
     slots[active].pause();
     const {nodes,edges,height,width} = layout(story);
@@ -293,8 +307,22 @@ function run(story) {
   $("resume").onclick = () => jump(state.current,true);
   $("sound").onclick = () => sound(!muted);
   document.addEventListener("keydown", e => {
+    if (e.key === "Control") {
+      if (!e.repeat && !e.altKey && !e.metaKey) {
+        ctrlHeld = true;
+        setFast(true);
+      }
+      return;
+    }
     if (e.repeat || e.altKey || e.ctrlKey || e.metaKey || map.open) return;
     if (/^[1-9]$/.test(e.key) && visible[e.key-1]) choose(visible[e.key-1]);
     if (e.key.toLowerCase()==="m") openMap();
+  });
+  document.addEventListener("keyup", e => {
+    if (e.key === "Control") { ctrlHeld = false; setFast(false); }
+  });
+  window.addEventListener("blur", () => { ctrlHeld = false; setFast(false); });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) { ctrlHeld = false; setFast(false); }
   });
 }
