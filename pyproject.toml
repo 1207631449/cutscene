@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cutscene"
-version = "0.1.0"
+version = "0.2.0"
 description = "Compile branching Markdown films into static HTML5 games"
 requires-python = ">=3.10"
 dependencies = ["PyYAML>=6.0"]
@@ -17,4 +17,4 @@ demo = ["Pillow>=9.2"]
 cutscene = "cutscene.cli:main"
 
 [tool.setuptools.package-data]
-cutscene = ["runtime/*"]
+cutscene = ["runtime/*", "studio/*"]

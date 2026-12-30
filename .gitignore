@@ -6,6 +6,7 @@ dist/
 demo_game/
 demo_dist/
 .cutscene-cache/
+.studio-dist/
 *.pyc
 examples/*/clips/
 examples/*/audio_tts/

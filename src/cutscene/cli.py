@@ -22,8 +22,17 @@ def main(argv=None):
         if cmd == "serve":
             sub.add_argument("--port", type=int, default=8000)
             sub.add_argument("--host", default="127.0.0.1")
+    studio = commands.add_parser("studio", help="Open Cutscene Studio")
+    studio.add_argument("path", nargs="?", type=Path)
+    studio.add_argument("--host", default="127.0.0.1")
+    studio.add_argument("--port", type=int, default=18088)
+    studio.add_argument("--no-browser", action="store_true")
     a = p.parse_args(argv)
     try:
+        if a.cmd == "studio":
+            from .studio import run
+
+            run(a.path, a.port, a.host, a.no_browser)
         if a.cmd == "check":
             issues = check(parse_story(a.path), a.skip_media_check)
             print(format_report(issues, a.json))

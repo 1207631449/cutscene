@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cutscene Studio</title>
+<link rel="stylesheet" href="/studio.css">
+<script defer src="/studio.js"></script>
+<body>
+<header>
+  <strong><svg width="30" height="30" viewBox="0 0 30 30" fill="currentColor"><path d="M2 7 26 1l1 5L3 12zM3 13h24v13H3z"/><path fill="#060b16" d="m12 15 8 4.5-8 4.5zM7 5l3-.7 4 6-3 .7zm9-2 3-.7 4 6-3 .7z"/></svg>CUTSCENE <em>STUDIO</em></strong>
+  <select id="projects" aria-label="项目选择器"></select>
+  <button id="open">打开目录</button><button id="create">新建项目</button><button id="demo">生成演示项目</button>
+  <span class="space"></span>
+  <span id="dirty"></span><button id="save" title="Ctrl + S">保存</button><button id="build" class="primary">▶　编译并试玩</button><button id="export">↓　导出 ZIP</button>
+</header>
+<nav><b id="film"></b><div id="tabs"><button data-tab="edit">可视化编辑</button><button data-tab="map">分支流程图</button><button data-tab="raw">Markdown 源码</button></div><span class="space"></span><small id="format"></small></nav>
+<main>
+<aside>
+<details id="settings"><summary>项目设置</summary><div id="config"></div></details>
+<div class="row"><h3>场景列表</h3><small id="count"></small></div>
+<div id="list"></div>
+<div class="row"><button id="add">＋ 新建场景</button><button id="end">＋ 新建结局</button></div>
+</aside>
+<section id="edit">
+<article>
+<div class="row"><h3>素材监视器</h3><code id="clock">00:00.000</code></div>
+<div id="drop">
+<video controls playsinline preload="auto"></video>
+<button id="empty">＋ 拖入或选择视频<small>MP4 · MOV · WEBM · MKV　≤ 500 MB</small></button>
+</div>
+<div class="row"><select id="videos" aria-label="视频素材"></select><button id="upload">↑ 导入视频</button><input hidden id="file" type="file" accept=".mp4,.mov,.webm,.mkv"></div>
+<button id="mark">⌖　将当前播放位置设为选项弹出点</button>
+<div class="row"><h3>场景属性</h3><button id="remove">删除场景</button></div>
+<div id="properties"></div>
+</article>
+<article id="exits"></article>
+</section>
+<section id="map" hidden></section>
+<textarea id="raw" hidden spellcheck="false" aria-label="Markdown 源码"></textarea>
+</main>
+<footer><button id="status">正在加载项目…</button><div id="issues"></div></footer>
+<dialog id="project"><form><h2></h2><label>项目目录<input id="path" required placeholder="相对路径或绝对路径"></label><label id="titleField">影片标题<input id="title" placeholder="我的影片"></label><div class="row"><button type="button" id="cancel">取消</button><button class="primary">确定</button></div></form></dialog>
+<dialog id="play"><div class="row"><b>试玩预览</b><span class="space"></span><button id="full">全屏试玩</button><a href="/preview/" target="_blank" rel="noopener">新标签页打开 ↗</a><button id="close">关闭</button></div><iframe title="试玩" allowfullscreen></iframe></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
